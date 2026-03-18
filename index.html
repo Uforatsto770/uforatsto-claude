@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UFORATSTO INC — Trading, Logistics & Mushroom Growing Equipment</title>
+  <meta name="description" content="Brooklyn-based trading and logistics company. 3PL fulfillment, wholesale distribution, US market entry services, and professional mushroom growing equipment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f1b2d;
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --white: #ffffff;
+      --green: #16a34a;
+      --green-dark: #15803d;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-800);
+      line-height: 1.6;
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(15, 27, 45, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--slate-400);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--blue-light) !important; }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      margin: 5px 0;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a2744 50%, #1e3a5f 100%);
+      padding: 160px 24px 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(37,99,235,0.15);
+      color: var(--blue-light);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      border: 1px solid rgba(37,99,235,0.25);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--slate-400);
+      max-width: 620px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--blue-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--slate-500);
+    }
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.05);
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+      display: block;
+    }
+    .hero-stat .label {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--slate-500);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 48px; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--slate-50); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--slate-600);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .about-highlights .item {
+      background: var(--white);
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+    }
+    .about-highlights .item .val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .about-highlights .item .lbl {
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+    .about-visual {
+      background: linear-gradient(135deg, var(--navy), #1e3a5f);
+      border-radius: 16px;
+      padding: 48px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 380px;
+    }
+    .about-visual h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .about-visual ul { list-style: none; }
+    .about-visual li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--slate-200);
+    }
+    .about-visual li:last-child { border-bottom: none; }
+    .check {
+      width: 20px;
+      height: 20px;
+      background: rgba(37,99,235,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--blue-light);
+      flex-shrink: 0;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 32px 28px;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .service-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 30px rgba(37,99,235,0.1);
+      transform: translateY(-3px);
+    }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+    .service-icon.blue { background: rgba(37,99,235,0.1); }
+    .service-icon.gold { background: rgba(245,158,11,0.1); }
+    .service-icon.green { background: rgba(22,163,74,0.1); }
+    .service-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--slate-500);
+      line-height: 1.65;
+    }
+
+    /* ── MUSHROOM BLOCK ── */
+    .mushroom {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .mushroom::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(251,191,36,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .mushroom .section-label { color: var(--gold); }
+    .mushroom .section-title { color: var(--white); }
+    .mushroom .section-desc { color: rgba(255,255,255,0.7); }
+    .mushroom-inner { position: relative; z-index: 1; }
+    .mushroom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .mushroom-features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mf-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+    .mf-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(251,191,36,0.3);
+    }
+    .mf-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mf-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+    .mushroom-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .tier {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s;
+    }
+    .tier:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateX(4px);
+    }
+    .tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .tier-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .tier-badge {
+      background: rgba(251,191,36,0.15);
+      color: var(--gold-light);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tier p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+    .mushroom-cta {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .mushroom-cta p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: rgba(255,255,255,0.85);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(245,158,11,0.35);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(245,158,11,0.45);
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--slate-50); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(37,99,235,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .contact-item p, .contact-item a {
+      font-size: 0.9rem;
+      color: var(--slate-500);
+      text-decoration: none;
+      line-height: 1.5;
+    }
+    .contact-item a:hover { color: var(--blue); }
+    .contact-form {
+      background: var(--white);
+      padding: 36px;
+      border-radius: 14px;
+      border: 1px solid var(--slate-200);
+    }
+    .contact-form h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--slate-800);
+      transition: border-color 0.2s;
+      background: var(--white);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .btn-submit {
+      width: 100%;
+      background: var(--blue);
+      color: var(--white);
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .btn-submit:hover { background: var(--blue-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: var(--slate-400);
+      padding: 48px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    .footer-brand .logo { font-size: 1.1rem; }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      margin-top: 8px;
+      max-width: 280px;
+    }
+    .footer-links-group h4 {
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .footer-links-group ul { list-style: none; }
+    .footer-links-group li { margin-bottom: 8px; }
+    .footer-links-group a {
+      color: var(--slate-500);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-links-group a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--slate-600);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-grid,
+      .mushroom-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 32px; }
+      .about-grid { gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(15,27,45,0.98);
+        padding: 20px 24px;
+        gap: 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .menu-toggle { display: block; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .hero { padding: 130px 20px 70px; }
+      section { padding: 60px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+      .about-highlights { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">UFORATSTO<span>.</span></a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#mushroom">Equipment</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Brooklyn, NY &mdash; Serving Businesses Nationwide</div>
+    <h1>Trading, Logistics &amp; <em>Mushroom Growing Equipment</em></h1>
+    <p>We help international businesses enter the U.S. market with warehousing, fulfillment, wholesale distribution — and supply professional mushroom cultivation systems from small setups to industrial scale.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">Request a Quote &rarr;</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">50+</span><span class="label">Clients Served</span></div>
+      <div class="hero-stat"><span class="num">6</span><span class="label">Service Lines</span></div>
+      <div class="hero-stat"><span class="num">All 50</span><span class="label">U.S. States</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-label">About Us</span>
+        <h2 class="section-title">Your One-Stop Partner for U.S. Market Entry</h2>
+        <p>UFORATSTO INC is a New York–based trading and logistics company operating from Brooklyn. We specialize in e-commerce fulfillment infrastructure, cross-border business services, and professional mushroom growing equipment.</p>
+        <p>Whether you're a foreign manufacturer looking to sell on Amazon, a wholesaler seeking U.S. distribution, or an entrepreneur building a mushroom cultivation operation — we provide the infrastructure, expertise, and hands-on support to make it happen.</p>
+        <div class="about-highlights">
+          <div class="item"><div class="val">Brooklyn, NY</div><div class="lbl">Headquarters &amp; Warehouse</div></div>
+          <div class="item"><div class="val">Since 2023</div><div class="lbl">Incorporated in New York</div></div>
+          <div class="item"><div class="val">EN / RU</div><div class="lbl">Bilingual Team</div></div>
+          <div class="item"><div class="val">B2B Focus</div><div class="lbl">Business-to-Business</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <h3>Why Companies Choose Us</h3>
+        <ul>
+          <li><div class="check">&#10003;</div>Single partner for logistics, trade, and equipment</li>
+          <li><div class="check">&#10003;</div>U.S. address and legal business presence</li>
+          <li><div class="check">&#10003;</div>Amazon &amp; Walmart compatible prep center</li>
+          <li><div class="check">&#10003;</div>Bilingual support (English &amp; Russian)</li>
+          <li><div class="check">&#10003;</div>Nationwide last-mile delivery</li>
+          <li><div class="check">&#10003;</div>Turnkey mushroom growing solutions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Services</span>
+      <h2 class="section-title">Business Directions</h2>
+      <p class="section-desc">End-to-end solutions for trading, logistics, and market entry into the United States.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon blue">&#128230;</div>
+        <h3>3PL Fulfillment &amp; Prep Center</h3>
+        <p>Amazon FBA and Walmart WFS–compatible warehouse operations. Receiving, inspection, labeling, bundling, and shipping — all from our Brooklyn facility.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon blue">&#127758;</div>
+        <h3>U.S. Representative Office</h3>
+        <p>Establish a legitimate U.S. business presence. We provide a physical address, mail handling, phone services, and business registration support for foreign companies.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon gold">&#128674;</div>
+        <h3>Import &amp; Export</h3>
+        <p>Product importing from international markets — building materials, food items, consumer goods. We handle logistics from port to your customer's door.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon gold">&#128230;</div>
+        <h3>Wholesale Distribution</h3>
+        <p>Warehousing and distribution across the U.S. market. We connect manufacturers with retailers, managing inventory, orders, and multi-channel distribution.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon green">&#128666;</div>
+        <h3>Last-Mile Delivery</h3>
+        <p>Nationwide last-mile delivery services. Fast, reliable shipping to end customers across all 50 states through our carrier network.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon green">&#127793;</div>
+        <h3>Private Label Sourcing</h3>
+        <p>We help you source, brand, and launch private-label products in the U.S. market — from product selection to packaging and compliance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MUSHROOM EQUIPMENT ── -->
+<section class="mushroom" id="mushroom">
+  <div class="container mushroom-inner">
+    <div class="section-header">
+      <span class="section-label">Specialty Division</span>
+      <h2 class="section-title">Mushroom Growing Equipment</h2>
+      <p class="section-desc">Professional cultivation systems — from compact grow tents to fully automated industrial facilities. We sell, install, and support.</p>
+    </div>
+    <div class="mushroom-grid">
+      <div class="mushroom-features">
+        <div class="mf-card">
+          <h4>&#9881;&#65039; Equipment Sales</h4>
+          <p>Complete range of mushroom cultivation equipment: grow tents, shelving systems, humidifiers, air filtration, substrate preparation tools, and harvesting supplies.</p>
+        </div>
+        <div class="mf-card">
+          <h4>&#128295; Installation &amp; Setup</h4>
+          <p>Our team handles full installation of growing systems at your location. From site assessment to equipment calibration — we deliver turnkey setups ready to produce.</p>
+        </div>
+        <div class="mf-card">
+          <h4>&#127777;&#65039; Climate Control &amp; Automation</h4>
+          <p>Automated environmental control: temperature, humidity, CO&#8322; levels, and fresh air exchange. Smart monitoring systems with remote access for consistent, year-round yields.</p>
+        </div>
+        <div class="mf-card">
+          <h4>&#128214; Consulting &amp; Support</h4>
+          <p>Ongoing technical support and cultivation consulting. We help you optimize growing cycles, troubleshoot issues, and scale your operation efficiently.</p>
+        </div>
+      </div>
+      <div class="mushroom-tiers">
+        <div class="tier">
+          <div class="tier-header">
+            <span class="tier-name">&#127793; Small Setup</span>
+            <span class="tier-badge">Home &amp; Hobby</span>
+          </div>
+          <p>Compact grow tents (4×4 to 5×5 ft). Perfect for home growers, research projects, and small-batch specialty mushroom production. Quick to install, easy to operate.</p>
+        </div>
+        <div class="tier">
+          <div class="tier-header">
+            <span class="tier-name">&#127981; Medium Setup</span>
+            <span class="tier-badge">Commercial</span>
+          </div>
+          <p>Multi-tent or dedicated room systems for restaurants, local farms, and small businesses. Climate-controlled environments with semi-automated workflows producing consistent weekly harvests.</p>
+        </div>
+        <div class="tier">
+          <div class="tier-header">
+            <span class="tier-name">&#127963; Industrial Setup</span>
+            <span class="tier-badge">Enterprise</span>
+          </div>
+          <p>Large-scale cultivation facilities with full automation: environmental controls, substrate processing lines, and harvesting systems. Designed for high-volume production and year-round operation.</p>
+        </div>
+        <div class="mushroom-cta">
+          <p>Ready to start or scale your mushroom operation?</p>
+          <a href="#contact" class="btn btn-gold">Get a Custom Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">Let's Talk Business</h2>
+      <p class="section-desc">Get in touch for a free consultation. We respond within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">&#128205;</div>
+          <div>
+            <h4>Office &amp; Warehouse</h4>
+            <p>170 53rd St, Unit 202<br>Brooklyn, NY 11232, USA</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128222;</div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:+19296604040">+1 (929) 660-4040</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#9993;</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:info@uforatsto.com">info@uforatsto.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128337;</div>
+          <div>
+            <h4>Business Hours</h4>
+            <p>Monday – Friday: 9:00 AM – 6:00 PM EST<br>Saturday: By appointment</p>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <h3>Request a Quote</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="John Smith" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="john@company.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+1 (___) ___-____">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>3PL Fulfillment & Prep Center</option>
+              <option>U.S. Representative Office</option>
+              <option>Import & Export</option>
+              <option>Wholesale Distribution</option>
+              <option>Last-Mile Delivery</option>
+              <option>Mushroom Growing Equipment</option>
+              <option>Multiple Services</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your project or requirements..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Request &rarr;</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">UFORATSTO<span>.</span></a>
+        <p>Trading, logistics, and mushroom growing equipment. Brooklyn, New York.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">3PL Fulfillment</a></li>
+          <li><a href="#services">Import &amp; Export</a></li>
+          <li><a href="#services">Wholesale</a></li>
+          <li><a href="#mushroom">Mushroom Equipment</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+19296604040">+1 (929) 660-4040</a></li>
+          <li><a href="mailto:info@uforatsto.com">info@uforatsto.com</a></li>
+          <li><a href="#">Brooklyn, NY</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 UFORATSTO INC. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    const original = btn.textContent;
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#16a34a';
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
